@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Workspace Gada</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body class="admin-body">
+    <nav class="sidebar">
+      <div class="brand">Gada Admin</div>
+      <div class="profile">
+        <img src="../image/ME.png" alt="Admin" class="avatar" />
+        <h2 style="color: aliceblue">
+          Sooressaa
+          <span style="color: black; font-style: italic; font-size: 20px"
+            >'admin'</span
+          >
+        </h2>
+      </div>
+      <div class="menu">
+        <a href="#" class="active"><i class="fas fa-edit"></i> Create Report</a>
+
+        <a href="#" onclick="resetSystem()" style="color: #e74c3c"
+          ><i class="fas fa-trash-alt"></i> Reset System</a
+        >
+        <button onclick="logout()" class="logout-link">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </nav>
+    <div class="main-content">
+      <div class="header-banner">
+        <div class="banner-text">
+          <h1>Weekly and Monthly Sales Entry</h1>
+          <p>Track inventory, sales volume, and store performance.</p>
+        </div>
+      </div>
+
+      <div class="content-grid">
+        <section class="form-section">
+          <form id="reportForm">
+            <div class="card">
+              <h3>
+                <i class="fas fa-info-circle icon-blue"></i> Report Details
+              </h3>
+              <div class="form-row">
+                <div class="input-group">
+                  <label>Report Type</label>
+                  <select id="reportType">
+                    <option value="Weekly">Weekly Report</option>
+                    <option value="Monthly">Monthly Report</option>
+                  </select>
+                </div>
+                <div class="input-group">
+                  <label>Date</label>
+                  <input type="date" id="reportDate" required />
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3>
+                  <i class="fas fa-shopping-basket icon-green"></i> Product
+                  Breakdown
+                </h3>
+                <button type="button" class="add-btn" onclick="addProductRow()">
+                  + Add Item
+                </button>
+              </div>
+              <p class="hint">List the major items sold this week.</p>
+
+              <table class="product-table" id="productTable">
+                <thead>
+                  <tr>
+                    <th>Product Name</th>
+                    <th>Quantity Sold</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="card">
+              <h3>
+                <i class="fas fa-chart-pie icon-orange"></i> Store Metrics
+              </h3>
+              <div class="form-row">
+                <div class="input-group">
+                  <label>Total Store Capacity (%)</label>
+                  <input
+                    type="number"
+                    id="storeCapacity"
+                    placeholder="e.g. 85"
+                    max="100"
+                    required
+                  />
+                </div>
+                <div class="input-group">
+                  <label>Top Selling Item</label>
+                  <input
+                    type="text"
+                    id="topProduct"
+                    placeholder="Overall Best Seller"
+                    required
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3><i class="fas fa-comment-dots icon-purple"></i> Notes</h3>
+              <div class="input-group">
+                <label>Successes</label>
+                <textarea
+                  id="goodThings"
+                  rows="2"
+                  placeholder="What went well?"
+                ></textarea>
+              </div>
+              <div class="input-group">
+                <label>Challenges</label>
+                <textarea
+                  id="challenges"
+                  rows="2"
+                  placeholder="Any issues?"
+                ></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-btn">
+              <i class="fas fa-paper-plane"></i> Send Report
+            </button>
+          </form>
+        </section>
+
+        <aside class="feedback-sidebar" id="feedbackSection">
+          <h3><i class="fas fa-bell icon-yellow"></i> Manager Feedback</h3>
+          <div id="feedbackList" class="feedback-list">
+            <p class="empty-msg">No feedback received yet.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+    <script src="/js/reports.js"></script>
+    <script>
+      function logout() {
+        window.location.href = "index.html";
+      }
+    </script>
+  </body>
+</html>

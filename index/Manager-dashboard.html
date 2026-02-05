@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GADA Manager Dashboard</title>
+    <link rel="stylesheet" href="../css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+  </head>
+  <body class="manager-body">
+    <nav class="sidebar">
+      <div class="brand">
+        <span>GADA Manager</span>
+      </div>
+      <div class="profile">
+        <img src="../image/ME.png" class="avatar" />
+        <h2 style="color: aliceblue">
+          Gammadaa
+          <span style="color: black; font-style: italic; font-size: 20px"
+            >'manager'</span
+          >
+        </h2>
+      </div>
+      <div class="menu">
+        <a href="#" class="active"
+          ><i class="fas fa-file-alt"></i> Performance Reports</a
+        >
+        <button onclick="logout()" class="logout-link">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </nav>
+
+    <div class="main-content">
+      <header
+        class="header-banner"
+        style="background-image: url(../image/image.png); margin-left: 0"
+      >
+        <div class="banner-text">
+          <h1>GADA Management Console</h1>
+          <p>
+            Reviewing text-based performance metrics and providing guidance.
+          </p>
+        </div>
+      </header>
+
+      <div class="content-grid">
+        <div class="reports-column">
+          <div
+            class="report-tabs"
+            style="
+              border: 2px solid green;
+              padding: 15px 5px;
+              margin: 5px 0;
+              border-radius: 10px;
+              background-color: cadetblue;
+              display: flex;
+              text-align: center;
+            "
+          >
+            <button
+              onclick="filterReports('Weekly')"
+              id="tabWeekly"
+              class="tab-btn active"
+              style="background: transparent; margin: 4px; border-radius: 9px"
+            >
+              <h3>Weekly View</h3>
+            </button>
+            <button
+              onclick="filterReports('Monthly')"
+              id="tabMonthly"
+              class="tab-btn"
+              style="background: transparent; margin: 4px; border-radius: 9px"
+            >
+              <h3>Monthly View</h3>
+            </button>
+          </div>
+
+          <div id="textDataContainer">
+            <p class="empty-msg">Select a report type to view data.</p>
+          </div>
+        </div>
+
+        <aside class="feedback-sidebar">
+          <h3><i class="fas fa-reply icon-blue"></i> Send Guidance</h3>
+          <textarea
+            style="padding: 20px 30%"
+            id="managerMessage"
+            rows="4"
+            placeholder="Type your feedback to Admin Gada..."
+          ></textarea>
+          <button
+            onclick="sendFeedback()"
+            class="submit-btn"
+            style="margin: 20px 0"
+          >
+            Send Feedback
+          </button>
+
+          <div class="history-box">
+            <h4>Previous Notes</h4>
+            <div id="sentHistory"></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <script src="../js/charts-lojic.js"></script>
+    <script>
+      function logout() {
+        window.location.href = "index.html";
+      }
+    </script>
+  </body>
+</html>
